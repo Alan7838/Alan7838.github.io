@@ -20,6 +20,9 @@
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
+  <symbol id="i-gameboy" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 5h6v6H9zM9 16h3M10.5 14.5v3M15 15h.01M14 17.5h.01"/></symbol>
+  <symbol id="i-psp" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M8 9.500h8v5H8zM4.500 12h1.500M18.500 12h.01"/></symbol>
+  <symbol id="i-arcade" viewBox="0 0 24 24"><path d="M7 3h10v7l2 4v7H5v-7l2-4zM9 6h6v4H9zM5 14h14M10 17h.01M14 17h.01"/></symbol>
   <symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.8 6.3l-.9 3.2a2.3 2.3 0 0 1-4 .8L15 15H9l-1.900 2.300a2.300 2.300 0 0 1-4-.8l-.9-3.200A5 5 0 0 1 7 7z"/><path d="M8 9.500v3M6.500 11h3M15 11h.01M17.500 11h.01"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24"><path d="M5 4h14v12h-2v4H7v-4H5z"/><path d="M8 7h8v5H8zM10 20v-2M14 20v-2"/></symbol>
   <symbol id="i-stick" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M12 9v6M5 15h14v5H5zM16 17.500h.01"/></symbol>
@@ -61,10 +64,10 @@
       <div class="term-body">
         <div class="cmd"><span class="ps"><span class="u">alan@soares</span>:<span class="p">~</span>$</span> <span id="boot">neofetch</span></div>
         <div class="fetch">
-<pre>  ██   █
- █  █  █
- ████  █
- █  █  ████</pre>
+<pre> ██   █      ██   █  █
+█  █  █     █  █  ██ █
+████  █     ████  █ ██
+█  █  ████  █  █  █  █</pre>
           <dl>
             <dt>host</dt><dd>Alan Soares</dd>
             <dt>role</dt><dd>Analista de Qualidade Pleno</dd>
@@ -82,15 +85,10 @@
 
     <div class="intro">
       <h1>Do hardware à <em>automação</em></h1>
-      <p class="lead">Sou Alan Soares, Analista de Qualidade Pleno na Stefanini. Testo, automatizo e construo soluções com IA.</p>
+      <p class="lead">A curiosidade de criança virou profissão: hoje testo, automatizo e construo soluções com IA.</p>
       <div class="actions">
         <a class="btn" href="#carreira">Ver trajetória ↓</a>
         <a class="btn ghost" href="#projetos">Ver projetos</a>
-      </div>
-      <div class="stats" aria-label="Resumo">
-        <span class="chip">5 anos em suporte técnico</span>
-        <span class="chip">Atualmente QA pleno</span>
-        <span class="chip">IA · automação · APIs</span>
       </div>
     </div>
   </div>
@@ -158,17 +156,20 @@
       <span class="kicker">02 · Press start</span>
       <h2>Uma infância marcada pelos videogames</h2>
       <p>Meu primeiro videogame foi o <strong>Mega&nbsp;Drive&nbsp;3</strong>. Tenho boas lembranças de Sonic, Super Hang-On, Flicky, Columns, Golden Axe e Streets of Rage.</p>
-      <p>Depois dele, acompanhei de perto várias gerações de consoles:</p>
+      <p>Também acompanhei de perto várias gerações de consoles, além do fliperama:</p>
       <ul class="consoles" aria-label="Consoles">
         <li class="first"><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>Mega Drive 3</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>Master System</li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>Super Nintendo</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-gameboy"/></svg>Game Boy</li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-stick"/></svg>Nintendo 64</li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-disc"/></svg>Dreamcast</li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-disc"/></svg>PlayStation 1 e 2</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-psp"/></svg>PSP</li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg>Xbox Classic</li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-tower"/></svg>Xbox 360 no lançamento</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-arcade"/></svg>Fliperama</li>
       </ul>
-      <p>Foi nessa época que nasceu minha paixão por games e tecnologia, que continua até hoje.</p>
     </section>
 
     <div class="rule"></div>
@@ -189,7 +190,7 @@
           <p>Consolidação dos conhecimentos em tecnologia, atendimento ao usuário e resolução de problemas técnicos.</p>
         </li>
         <li class="step">
-          <span class="when">Stefanini · atualmente pleno</span>
+          <span class="when">Stefanini · hoje</span>
           <h3 class="with-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Analista de Qualidade Pleno</h3>
           <p>Iniciei na área como Analista Júnior e hoje atuo como Pleno, com experiência em qualidade operacional, desenvolvimento de aplicações, automação de processos e integração de sistemas.</p>
           <ul class="feitos">
@@ -218,7 +219,7 @@
       <div class="prompt"><b>alan@soares</b>:<i>~</i>$ ls -la ~/projetos</div>
       <span class="kicker">04 · Construindo o futuro</span>
       <h2>Desenvolvimento e inovação</h2>
-      <p>Atualmente, dedico-me ao desenvolvimento de aplicações, agentes de inteligência artificial e soluções tecnológicas. Idealizo e construo, com apoio de IA, projetos como:</p>
+      <p>Desenvolvo aplicações e agentes de IA, crio skills que deixam os agentes mais proativos e construo projetos próprios:</p>
       <div class="projects">
         <article class="card">
           <span class="status live">Qualidade &amp; IA</span>
@@ -229,7 +230,7 @@
         <article class="card">
           <span class="status live">Em uso</span>
           <h3 class="with-ico"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg>Cockpit</h3>
-          <p>Programa para Windows que reúne Claude Code, Codex e terminais em uma janela só, com histórico, voz e ligação com o GitHub.</p>
+          <p>Reúne Claude Code e Codex em uma só janela, com skills, terminais e GitHub. Usa as assinaturas já existentes, sem chave de API.</p>
           <span class="meta">agentes de IA · Python · Windows</span>
         </article>
         <article class="card">
@@ -241,7 +242,7 @@
         <article class="card">
           <span class="status priv">Projeto privado</span>
           <h3 class="with-ico"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>AgentNexus</h3>
-          <p>Plataforma de agentes de inteligência artificial em desenvolvimento, com a proposta de criar aplicações por prompt ou código.</p>
+          <p>Plataforma de orquestração, com colaboração entre agentes e LLMs, memória persistente para economizar tokens e controle de consumo, permissões e histórico.</p>
           <span class="meta">agentes · desenvolvimento · IA</span>
         </article>
       </div>
