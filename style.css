@@ -212,6 +212,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 .consoles li:nth-child(2) .ico{animation-delay:.8s}.consoles li:nth-child(3) .ico{animation-delay:1.6s}
 .consoles li:nth-child(4) .ico{animation-delay:2.4s}.consoles li:nth-child(5) .ico{animation-delay:3.2s}
 .consoles li:nth-child(6) .ico{animation-delay:4s}.consoles li:nth-child(7) .ico{animation-delay:4.8s}
+.consoles li:nth-child(8) .ico{animation-delay:.4s}.consoles li:nth-child(9) .ico{animation-delay:1.2s}
+.consoles li:nth-child(10) .ico{animation-delay:2s}.consoles li:nth-child(11) .ico{animation-delay:2.8s}
 @keyframes on{0%,24%,100%{stroke:var(--accent)}10%{stroke:#e0eeff;filter:drop-shadow(0 0 6px #60a5fa)}}
 .card:hover .ico,.step:hover .ico,.consoles li:hover .ico{transform:rotate(-8deg) scale(1.12)}
 .beat{stroke:var(--ok);stroke-dasharray:100 200;animation:draw 3s linear infinite}
@@ -234,8 +236,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 .term[data-os=mac] .dot:nth-child(3){animation-delay:.8s}
 @keyframes light{0%,60%,100%{filter:none}30%{filter:brightness(1.5) saturate(1.5);box-shadow:0 0 9px currentColor}}
 .dot:nth-child(1){color:#f87171}.dot:nth-child(2){color:#fbbf24}.dot:nth-child(3){color:#4ade80}
-.fetch pre{animation:logo 4s ease-in-out infinite}
-@keyframes logo{50%{color:#c7e0ff;text-shadow:0 0 16px #60a5fa}}
+.fetch pre{animation:letreiro 2.4s steps(1) infinite}
+/* letreiro: acende, pisca e fica um pouco apagado */
+@keyframes letreiro{
+  0%,55%{color:#e8f2ff;text-shadow:0 0 6px #93c5fd,0 0 18px #3b82f6,0 0 34px #2563eb;border-color:#60a5fa;box-shadow:0 0 18px #3b82f699,inset 0 0 14px #3b82f655}
+  60%,100%{color:#2f4a75;text-shadow:none;border-color:#1b2b4a;box-shadow:none}
+  68%{color:#e8f2ff;text-shadow:0 0 18px #3b82f6;border-color:#60a5fa;box-shadow:0 0 18px #3b82f699}
+  76%{color:#2f4a75;text-shadow:none;border-color:#1b2b4a;box-shadow:none}
+}
 .fetch>*{transition:opacity .35s}
 .fetch dt,.fetch dd{transition:opacity .3s,transform .3s}
 .booting .fetch>pre,.booting .fetch dt.off,.booting .fetch dd.off{opacity:0;transform:translateX(-8px)}

@@ -7,9 +7,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 // Para trocar os comandos, edite esta lista: [comando, resposta]
 const demos = [
-  ['whoami', 'Alan Soares, Analista de Qualidade Pleno'],
-  ['ls ~/projetos', 'PSA-Intelligence  Cockpit  TechWatch  AgentNexus'],
-  ['echo $FOCO', 'IA · QA · automação · desenvolvimento']
+  ['ls ~/projetos', 'PSA-Intelligence  Cockpit  TechWatch  AgentNexus']
 ];
 
 const prompts = {
