@@ -2,7 +2,10 @@
 {
 const $ = id => document.getElementById(id);
 const term = $('term'), typed = $('typed'), out = $('out'), pauseBtn = $('pause');
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+let motionChoice = null;
+try { motionChoice = localStorage.getItem('portfolio-motion'); } catch (e) {}
+const calm = motionChoice === 'off' || (motionChoice !== 'on' && motionQuery.matches);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 // Para trocar os comandos, edite esta lista: [comando, resposta]
@@ -28,6 +31,10 @@ try { saved = localStorage.getItem('terminal-os'); } catch (e) {}
 if (saved === 'mac') setOS('mac');
 
 let paused = false, visible = true;
+let started = false;
+const root = document.documentElement;
+if (calm) root.classList.add('motion-disabled');
+else if (motionChoice === 'on') root.classList.add('motion-enabled');
 const ready = async () => { while (paused || !visible) await wait(200); };
 async function type(el, text, speed) {
   for (let i = 1; i <= text.length; i++) {
@@ -37,17 +44,31 @@ async function type(el, text, speed) {
   }
 }
 
+pauseBtn.hidden = false;
+pauseBtn.textContent = calm ? 'ativar animações' : 'pausar animações';
+pauseBtn.setAttribute('aria-pressed', String(!calm));
+pauseBtn.addEventListener('click', () => {
+  const enable = !started || paused;
+  paused = !enable;
+  root.classList.toggle('motion-enabled', enable);
+  root.classList.remove('motion-disabled');
+  document.body.classList.toggle('paused', !enable);
+  pauseBtn.textContent = enable ? 'pausar animações' : 'ativar animações';
+  pauseBtn.setAttribute('aria-pressed', String(enable));
+  try { localStorage.setItem('portfolio-motion', enable ? 'on' : 'off'); } catch (e) {}
+  if (enable && !started) startAnimations();
+});
+
 if (calm) {
   typed.textContent = demos[0][0];
   out.textContent = demos[0][1];
-} else {
-  pauseBtn.hidden = false;
-  pauseBtn.addEventListener('click', () => {
-    paused = !paused;
-    document.body.classList.toggle('paused', paused);
-    pauseBtn.textContent = paused ? 'continuar animação' : 'pausar animação';
-  });
+} else startAnimations();
+
+function startAnimations() {
+  if (started) return;
+  started = true;
   (async () => {
+    typed.textContent = ''; out.textContent = '';
     const rows = [...term.querySelectorAll('.fetch dt, .fetch dd')];
     rows.forEach(e => e.classList.add('off'));
     term.classList.add('booting');
@@ -74,10 +95,15 @@ if (calm) {
     const once = new IntersectionObserver(es => es.forEach(async e => {
       if (!e.isIntersecting) return;
       once.unobserve(e.target);
-      const p = e.target, node = p.lastChild, full = node.data;
+      const p = e.target, node = p.lastChild;
+      if (!node || node.nodeType !== Node.TEXT_NODE) return;
+      const full = node.data;
       p.style.minHeight = p.offsetHeight + 'px';
       p.classList.add('typing');
-      for (let i = 2; i <= full.length; i++) { node.data = full.slice(0, i); await wait(45); }
+      for (let i = 2; i <= full.length; i++) {
+        while (paused) await wait(200);
+        node.data = full.slice(0, i); await wait(45);
+      }
       await wait(1600);
       p.classList.remove('typing');
     }), { rootMargin: '0px 0px -8% 0px' });
