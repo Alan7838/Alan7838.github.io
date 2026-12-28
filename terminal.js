@@ -2,10 +2,7 @@
 {
 const $ = id => document.getElementById(id);
 const term = $('term'), typed = $('typed'), out = $('out'), pauseBtn = $('pause');
-const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
-let motionChoice = null;
-try { motionChoice = localStorage.getItem('portfolio-motion'); } catch (e) {}
-const calm = motionChoice === 'off' || (motionChoice !== 'on' && motionQuery.matches);
+// As animações iniciam sempre; a pausa é apenas temporária nesta página.
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 // Para trocar os comandos, edite esta lista: [comando, resposta]
@@ -32,9 +29,6 @@ if (saved === 'mac') setOS('mac');
 
 let paused = false, visible = true;
 let started = false;
-const root = document.documentElement;
-if (calm) root.classList.add('motion-disabled');
-else if (motionChoice === 'on') root.classList.add('motion-enabled');
 const ready = async () => { while (paused || !visible) await wait(200); };
 async function type(el, text, speed) {
   for (let i = 1; i <= text.length; i++) {
@@ -45,24 +39,17 @@ async function type(el, text, speed) {
 }
 
 pauseBtn.hidden = false;
-pauseBtn.textContent = calm ? 'ativar animações' : 'pausar animações';
-pauseBtn.setAttribute('aria-pressed', String(!calm));
+pauseBtn.textContent = 'pausar animações';
+pauseBtn.setAttribute('aria-pressed', 'true');
 pauseBtn.addEventListener('click', () => {
-  const enable = !started || paused;
+  const enable = paused;
   paused = !enable;
-  root.classList.toggle('motion-enabled', enable);
-  root.classList.remove('motion-disabled');
   document.body.classList.toggle('paused', !enable);
   pauseBtn.textContent = enable ? 'pausar animações' : 'ativar animações';
   pauseBtn.setAttribute('aria-pressed', String(enable));
-  try { localStorage.setItem('portfolio-motion', enable ? 'on' : 'off'); } catch (e) {}
-  if (enable && !started) startAnimations();
 });
 
-if (calm) {
-  typed.textContent = demos[0][0];
-  out.textContent = demos[0][1];
-} else startAnimations();
+startAnimations();
 
 function startAnimations() {
   if (started) return;

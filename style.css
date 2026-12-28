@@ -274,12 +274,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   .brand span{display:none}
   section{padding-top:56px}
 }
-/* Respeita a preferência do sistema, com opção explícita de ativar. */
-html.motion-disabled *,html.motion-disabled *::before,html.motion-disabled *::after{animation:none!important;transition:none!important}
-html.motion-disabled,html:has(body.paused){scroll-behavior:auto}
-@media (prefers-reduced-motion:reduce){
-  html:not(.motion-enabled) *,html:not(.motion-enabled) *::before,html:not(.motion-enabled) *::after{animation:none!important;transition:none!important}
-  html:not(.motion-enabled){scroll-behavior:auto}
-}
+/* Pausa manual, sem bloquear animações automaticamente. */
+html:has(body.paused){scroll-behavior:auto}
+.paused::before,.paused::after,.paused *::before,.paused *::after{animation-play-state:paused!important}
 .pause:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
